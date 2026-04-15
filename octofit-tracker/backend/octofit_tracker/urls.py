@@ -30,7 +30,7 @@ router.register(r'leaderboard', views.LeaderboardViewSet, basename='leaderboard'
 def api_root_with_url(request):
     CODESPACE_NAME = os.environ.get('CODESPACE_NAME')
     base_url = f"https://{CODESPACE_NAME}-8000.app.github.dev" if CODESPACE_NAME else request.build_absolute_uri('/')[:-1]
-    return views.api_root(request, base_url=base_url)
+    return views.api_root(request)#, base_url=base_url)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
